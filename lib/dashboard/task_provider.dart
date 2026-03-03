@@ -49,7 +49,10 @@ class TaskProvider extends ChangeNotifier {
   }
 
   /// Adds a new task with the given [title].
-  Future<bool> addTask(String title) async {
+  ///
+  /// If [date] is provided, the task's `created_at` is set to that date;
+  /// otherwise Supabase uses the current timestamp.
+  Future<bool> addTask(String title, {DateTime? date}) async {
     final userId = SupabaseService.currentUser?.id;
     if (userId == null) {
       _setError('You must be logged in to add tasks.');
@@ -59,13 +62,18 @@ class TaskProvider extends ChangeNotifier {
     _setLoading(true);
     _clearError();
     try {
+      final insertData = <String, dynamic>{
+        'user_id': userId,
+        'title': title.trim(),
+        'is_completed': false,
+      };
+      if (date != null) {
+        insertData['created_at'] = date.toIso8601String();
+      }
+
       final response = await SupabaseService.client
           .from('tasks')
-          .insert({
-            'user_id': userId,
-            'title': title.trim(),
-            'is_completed': false,
-          })
+          .insert(insertData)
           .select()
           .single();
 

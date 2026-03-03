@@ -67,13 +67,20 @@ class _DashboardScreenState extends State<DashboardScreen> {
   DateTime _stripTime(DateTime d) => DateTime(d.year, d.month, d.day);
 
   List<Task> _filteredTasks(TaskProvider tasks) {
+    // First, filter by selected date.
+    final dateTasks = tasks.tasks.where((t) {
+      final taskDate = _stripTime(t.createdAt);
+      return taskDate == _selectedDate;
+    }).toList();
+
+    // Then apply the tab filter.
     switch (_selectedFilter) {
       case 1:
-        return tasks.completedTasks;
+        return dateTasks.where((t) => t.isCompleted).toList();
       case 2:
-        return tasks.pendingTasks;
+        return dateTasks.where((t) => !t.isCompleted).toList();
       default:
-        return tasks.tasks;
+        return dateTasks;
     }
   }
 
@@ -82,7 +89,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (_) => const AddTaskSheet(),
+      builder: (_) => AddTaskSheet(selectedDate: _selectedDate),
     );
   }
 
@@ -265,29 +272,45 @@ class _DashboardScreenState extends State<DashboardScreen> {
             // ── Filter tabs: Tasks / Completed / Pending ──
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: Row(
-                children: [
-                  _FilterTab(
-                    label: 'Tasks',
-                    count: tasks.totalTasks,
-                    isSelected: _selectedFilter == 0,
-                    onTap: () => setState(() => _selectedFilter = 0),
-                  ),
-                  const SizedBox(width: 10),
-                  _FilterTab(
-                    label: 'Completed',
-                    count: tasks.completedCount,
-                    isSelected: _selectedFilter == 1,
-                    onTap: () => setState(() => _selectedFilter = 1),
-                  ),
-                  const SizedBox(width: 10),
-                  _FilterTab(
-                    label: 'Pending',
-                    count: tasks.pendingCount,
-                    isSelected: _selectedFilter == 2,
-                    onTap: () => setState(() => _selectedFilter = 2),
-                  ),
-                ],
+              child: Builder(
+                builder: (ctx) {
+                  // Date-specific task counts for tabs.
+                  final dateTasks = tasks.tasks.where((t) {
+                    return _stripTime(t.createdAt) == _selectedDate;
+                  }).toList();
+                  final dateTotal = dateTasks.length;
+                  final dateCompleted = dateTasks
+                      .where((t) => t.isCompleted)
+                      .length;
+                  final datePending = dateTasks
+                      .where((t) => !t.isCompleted)
+                      .length;
+
+                  return Row(
+                    children: [
+                      _FilterTab(
+                        label: 'Tasks',
+                        count: dateTotal,
+                        isSelected: _selectedFilter == 0,
+                        onTap: () => setState(() => _selectedFilter = 0),
+                      ),
+                      const SizedBox(width: 10),
+                      _FilterTab(
+                        label: 'Completed',
+                        count: dateCompleted,
+                        isSelected: _selectedFilter == 1,
+                        onTap: () => setState(() => _selectedFilter = 1),
+                      ),
+                      const SizedBox(width: 10),
+                      _FilterTab(
+                        label: 'Pending',
+                        count: datePending,
+                        isSelected: _selectedFilter == 2,
+                        onTap: () => setState(() => _selectedFilter = 2),
+                      ),
+                    ],
+                  );
+                },
               ),
             ),
 

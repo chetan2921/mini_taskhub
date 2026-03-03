@@ -48,136 +48,139 @@ class ProfileScreen extends StatelessWidget {
               ),
             ),
 
-            const SizedBox(height: 32),
-
-            // ── Avatar ───────────────────────────
-            Container(
-              width: 90,
-              height: 90,
-              decoration: const BoxDecoration(
-                color: AppColors.accent,
-                shape: BoxShape.circle,
-              ),
-              child: Center(
-                child: Text(
-                  displayName[0].toUpperCase(),
-                  style: const TextStyle(
-                    color: Colors.black,
-                    fontSize: 40,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-            ),
-
-            const SizedBox(height: 16),
-
-            // ── Name ─────────────────────────────
-            Text(
-              displayName,
-              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              email,
-              style: TextStyle(
-                color: Theme.of(
-                  context,
-                ).colorScheme.onSurface.withValues(alpha: 0.6),
-                fontSize: 14,
-              ),
-            ),
-
-            const SizedBox(height: 32),
-
-            // ── Info cards ───────────────────────
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: Column(
-                children: [
-                  _InfoTile(
-                    icon: Icons.email_outlined,
-                    label: 'Email',
-                    value: email,
-                  ),
-                  const SizedBox(height: 12),
-                  _InfoTile(
-                    icon: Icons.calendar_today_outlined,
-                    label: 'Joined',
-                    value: joinedDate,
-                  ),
-                  const SizedBox(height: 12),
-                  _InfoTile(
-                    icon: Icons.task_outlined,
-                    label: 'Total Tasks',
-                    value: '${tasks.totalTasks}',
-                  ),
-                  const SizedBox(height: 12),
-                  _InfoTile(
-                    icon: Icons.check_circle_outline,
-                    label: 'Completed',
-                    value: '${tasks.completedCount}',
-                  ),
-                  const SizedBox(height: 12),
-                  _InfoTile(
-                    icon: Icons.pending_actions_outlined,
-                    label: 'Pending',
-                    value: '${tasks.pendingCount}',
-                  ),
-                ],
-              ),
-            ),
-
-            const SizedBox(height: 28),
-
-            // ── Dark / Light mode toggle ─────────
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 6,
-                ),
-                decoration: BoxDecoration(
-                  color: Theme.of(context).cardTheme.color,
-                  border: Border.all(
-                    color: Theme.of(context).dividerColor,
-                    width: 1,
-                  ),
-                ),
-                child: Row(
+            // ── Scrollable content ──────────────
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(24, 28, 24, 0),
+                child: Column(
                   children: [
-                    Icon(
-                      themeProv.isDarkMode
-                          ? Icons.dark_mode_outlined
-                          : Icons.light_mode_outlined,
-                      color: AppColors.accent,
-                      size: 22,
-                    ),
-                    const SizedBox(width: 16),
-                    Expanded(
-                      child: Text(
-                        'Dark Mode',
-                        style: TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w500,
+                    // ── Avatar ───────────────────
+                    Container(
+                      width: 90,
+                      height: 90,
+                      decoration: const BoxDecoration(
+                        color: AppColors.accent,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Center(
+                        child: Text(
+                          displayName[0].toUpperCase(),
+                          style: const TextStyle(
+                            color: Colors.black,
+                            fontSize: 40,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
                     ),
-                    Switch(
-                      value: themeProv.isDarkMode,
-                      onChanged: (_) => themeProv.toggleTheme(),
-                      activeThumbColor: AppColors.accent,
-                      activeTrackColor: AppColors.accent.withValues(alpha: 0.3),
+
+                    const SizedBox(height: 16),
+
+                    // ── Name & email ─────────────
+                    Text(
+                      displayName,
+                      style: const TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
+                    const SizedBox(height: 4),
+                    Text(
+                      email,
+                      style: TextStyle(
+                        color: Theme.of(
+                          context,
+                        ).colorScheme.onSurface.withValues(alpha: 0.6),
+                        fontSize: 14,
+                      ),
+                    ),
+
+                    const SizedBox(height: 36),
+
+                    // ── Info cards ───────────────
+                    _InfoTile(
+                      icon: Icons.email_outlined,
+                      label: 'Email',
+                      value: email,
+                    ),
+                    const SizedBox(height: 10),
+                    _InfoTile(
+                      icon: Icons.calendar_today_outlined,
+                      label: 'Joined',
+                      value: joinedDate,
+                    ),
+                    const SizedBox(height: 10),
+                    _InfoTile(
+                      icon: Icons.task_outlined,
+                      label: 'Total Tasks',
+                      value: '${tasks.totalTasks}',
+                    ),
+                    const SizedBox(height: 10),
+                    _InfoTile(
+                      icon: Icons.check_circle_outline,
+                      label: 'Completed',
+                      value: '${tasks.completedCount}',
+                    ),
+                    const SizedBox(height: 10),
+                    _InfoTile(
+                      icon: Icons.pending_actions_outlined,
+                      label: 'Pending',
+                      value: '${tasks.pendingCount}',
+                    ),
+
+                    const SizedBox(height: 24),
+
+                    // ── Dark / Light mode toggle ─
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).cardTheme.color,
+                        border: Border.all(
+                          color: Theme.of(context).dividerColor,
+                          width: 1,
+                        ),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(
+                            themeProv.isDarkMode
+                                ? Icons.dark_mode_outlined
+                                : Icons.light_mode_outlined,
+                            color: AppColors.accent,
+                            size: 22,
+                          ),
+                          const SizedBox(width: 16),
+                          const Expanded(
+                            child: Text(
+                              'Dark Mode',
+                              style: TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ),
+                          Switch(
+                            value: themeProv.isDarkMode,
+                            onChanged: (_) => themeProv.toggleTheme(),
+                            activeThumbColor: AppColors.accent,
+                            activeTrackColor: AppColors.accent.withValues(
+                              alpha: 0.3,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    const SizedBox(height: 40),
                   ],
                 ),
               ),
             ),
 
-            const Spacer(),
-
-            // ── Logout button ────────────────────
+            // ── Logout button (pinned at bottom) ─
             Padding(
               padding: const EdgeInsets.fromLTRB(28, 0, 28, 32),
               child: SizedBox(

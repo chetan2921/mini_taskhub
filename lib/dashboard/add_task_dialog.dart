@@ -7,7 +7,9 @@ import 'task_provider.dart';
 
 /// Minimal add-task bottom sheet — just a title input and button.
 class AddTaskSheet extends StatefulWidget {
-  const AddTaskSheet({super.key});
+  final DateTime selectedDate;
+
+  const AddTaskSheet({super.key, required this.selectedDate});
 
   @override
   State<AddTaskSheet> createState() => _AddTaskSheetState();
@@ -47,7 +49,10 @@ class _AddTaskSheetState extends State<AddTaskSheet>
     if (!_formKey.currentState!.validate()) return;
     setState(() => _submitting = true);
 
-    final ok = await context.read<TaskProvider>().addTask(_titleCtrl.text);
+    final ok = await context.read<TaskProvider>().addTask(
+      _titleCtrl.text,
+      date: widget.selectedDate,
+    );
 
     if (mounted) {
       setState(() => _submitting = false);
@@ -60,6 +65,7 @@ class _AddTaskSheetState extends State<AddTaskSheet>
               style: TextStyle(color: Colors.black),
             ),
             backgroundColor: AppColors.accent,
+            duration: Duration(seconds: 1),
           ),
         );
       } else {

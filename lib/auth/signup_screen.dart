@@ -77,6 +77,7 @@ class _SignUpScreenState extends State<SignUpScreen>
               style: TextStyle(color: Colors.black),
             ),
             backgroundColor: AppColors.accent,
+            duration: Duration(seconds: 1),
           ),
         );
         Navigator.pop(context);
